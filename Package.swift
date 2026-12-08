@@ -94,10 +94,10 @@ if let pod_archive_path = ProcessInfo.processInfo.environment["ORT_POD_LOCAL_PAT
 } else {
     // ORT release
     package.targets.append(
+       // Sonasi mirror: download.onnxruntime.ai is gone; the 1.24.2 binary (originally sha256
+       // f7100a992d2a8135168c8afd831e6a58b465349101982aa58b3e11d36e600b54) is kept in this repo.
        Target.binaryTarget(name: "onnxruntime",
-                           url: "https://download.onnxruntime.ai/pod-archive-onnxruntime-c-1.24.2.zip",
-                           // SHA256 checksum
-                           checksum: "f7100a992d2a8135168c8afd831e6a58b465349101982aa58b3e11d36e600b54")
+                           path: "Binaries/onnxruntime.xcframework.zip")
     )
 }
 
@@ -106,9 +106,9 @@ if let ext_pod_archive_path = ProcessInfo.processInfo.environment["ORT_EXTENSION
 } else {
     // ORT Extensions release
     package.targets.append(
+        // Sonasi mirror: 0.13.0 binary (originally sha256
+        // 346522d1171d4c99cb0908fa8e4e9330a4a6aad39cd83ce36eb654437b33e6b5) kept in this repo.
         Target.binaryTarget(name: "onnxruntime_extensions",
-                            url: "https://download.onnxruntime.ai/pod-archive-onnxruntime-extensions-c-0.13.0.zip",
-                            // SHA256 checksum
-                            checksum: "346522d1171d4c99cb0908fa8e4e9330a4a6aad39cd83ce36eb654437b33e6b5")
+                            path: "Binaries/onnxruntime_extensions.xcframework.zip")
     )
 }
